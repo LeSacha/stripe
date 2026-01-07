@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>L'Enchère — Retour Stripe</title>
+  </head>
+  <body style="font-family: system-ui; padding: 24px;">
+    <h2>Retour Stripe</h2>
+    <p>Redirection vers l’application…</p>
+
+    <script>
+      const qs = window.location.search || "";
+      const deeplink = "lenchere://connect-return" + qs;
+      window.location.href = deeplink;
+      setTimeout(() => {
+        document.body.innerHTML = `
+          <h2>Ouvrir l’application</h2>
+          <p>Si rien ne s’est ouvert, appuie ici :</p>
+          <p><a href="${deeplink}" style="font-size:18px;">Ouvrir L'Enchère</a></p>
+        `;
+      }, 900);
+    </script>
+  </body>
+</html>
